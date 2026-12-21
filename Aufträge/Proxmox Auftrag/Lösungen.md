@@ -31,4 +31,5 @@ Um Paperless sicher zu betreiben, wird ein sogenannter **Secret Key** benötigt.
 #### Secret Key generieren
 Führe folgenden Befehl in deinem Terminal aus, um einen neuen Key zu erstellen:
 ```bash
-python3 -c "import secrets; print(secrets.token_urlsafe(64))"
+$r=[Security.Cryptography.RandomNumberGenerator]::Create();$b=[byte[]]::new(1);$c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';$s='';while($s.Length -lt 32){$r.GetBytes($b);if($b[0] -lt 248){$s+=$c[$b[0]%62]}};$s
+```
